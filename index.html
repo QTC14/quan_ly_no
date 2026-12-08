@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#09090b" />
+  <meta name="theme-color" content="#09090b" id="meta-theme-color" />
   <title>Sổ Nợ Cá Nhân — Debt & Loan Manager</title>
 
   <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
@@ -34,8 +34,11 @@
 
   <style>
     :root {
-      --sat: env(safe-area-inset-top);
-      --sab: env(safe-area-inset-bottom);
+      --sat: env(safe-area-inset-top, 0px);
+      --sab: env(safe-area-inset-bottom, 0px);
+    }
+    html, body {
+      overflow-x: clip;
     }
     body {
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
@@ -102,7 +105,7 @@
   <!-- ========================================================= -->
   <!-- 1. LOCK SCREEN OVERLAY (PIN 6 SỐ & FACE ID WEBAUTHN)      -->
   <!-- ========================================================= -->
-  <div id="lock-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-zinc-50 dark:bg-zinc-950 px-6 py-8 select-none overflow-y-auto">
+  <div id="lock-screen" style="padding-top: calc(1.5rem + env(safe-area-inset-top, 0px)); padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-zinc-50 dark:bg-zinc-950 px-6 select-none overflow-y-auto">
     <div class="w-full max-w-sm flex flex-col items-center my-auto">
       <!-- App Shield Icon -->
       <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20 mb-5">
@@ -167,22 +170,22 @@
   <!-- ========================================================= -->
   <div id="app-container" class="hidden min-h-screen pb-28 sm:pb-14">
 
-    <!-- Sticky Header -->
-    <header class="sticky top-0 z-30 backdrop-blur-xl bg-zinc-50/80 dark:bg-zinc-950/80 border-b border-zinc-200/80 dark:border-zinc-800/80">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+    <!-- Sticky Header (iOS Safe Area Aware) -->
+    <header style="padding-top: env(safe-area-inset-top, 0px);" class="sticky top-0 z-40 backdrop-blur-xl bg-zinc-50/85 dark:bg-zinc-950/85 border-b border-zinc-200/80 dark:border-zinc-800/80">
+      <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
         <!-- Brand -->
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-md shadow-emerald-500/20">
-            <i data-lucide="wallet" class="w-5 h-5 text-white"></i>
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-md shadow-emerald-500/20 shrink-0">
+            <i data-lucide="wallet" class="w-4 h-4 sm:w-5 sm:h-5 text-white"></i>
           </div>
-          <div>
-            <h1 class="text-base font-bold tracking-tight leading-tight text-zinc-900 dark:text-white">Sổ Nợ Cá Nhân</h1>
-            <p class="text-[11px] font-medium text-zinc-500 dark:text-zinc-400 num-mono" id="header-rate-badge">1 JPY = 165 VND</p>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-bold tracking-tight leading-tight text-zinc-900 dark:text-white truncate">Sổ Nợ Cá Nhân</h1>
+            <p class="text-[10px] sm:text-[11px] font-medium text-zinc-500 dark:text-zinc-400 num-mono" id="header-rate-badge">1 JPY = 165 VND</p>
           </div>
         </div>
 
         <!-- Header Actions -->
-        <div class="flex items-center gap-1.5 sm:gap-2">
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <!-- Add Debt Button (Desktop) -->
           <button type="button" onclick="openDebtModal()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 text-sm font-semibold hover:opacity-90 transition-all shadow-sm active:scale-95">
             <i data-lucide="plus" class="w-4 h-4"></i>
@@ -190,18 +193,18 @@
           </button>
 
           <!-- Theme Toggle -->
-          <button type="button" onclick="toggleTheme()" title="Chuyển giao diện Sáng / Tối" class="p-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors">
+          <button type="button" onclick="toggleTheme()" title="Chuyển giao diện Sáng / Tối" class="p-2 sm:p-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors">
             <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
             <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
           </button>
 
           <!-- Lock Now -->
-          <button type="button" onclick="lockApp()" title="Khóa màn hình ngay" class="p-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 text-zinc-600 dark:text-zinc-300 hover:text-rose-500 dark:hover:text-rose-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors">
+          <button type="button" onclick="lockApp()" title="Khóa màn hình ngay" class="p-2 sm:p-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 text-zinc-600 dark:text-zinc-300 hover:text-rose-500 dark:hover:text-rose-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors">
             <i data-lucide="lock" class="w-4 h-4"></i>
           </button>
 
           <!-- Settings -->
-          <button type="button" onclick="openSettingsModal()" title="Cài đặt & Sao lưu" class="p-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors">
+          <button type="button" onclick="openSettingsModal()" title="Cài đặt & Sao lưu" class="p-2 sm:p-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors">
             <i data-lucide="settings" class="w-4 h-4"></i>
           </button>
         </div>
@@ -209,7 +212,7 @@
     </header>
 
     <!-- Main Content -->
-    <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
+    <main class="max-w-6xl mx-auto px-3.5 sm:px-6 pt-4 sm:pt-6 space-y-4 sm:space-y-6">
 
       <!-- Sample Data Banner -->
       <div id="sample-banner" class="hidden flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-700 dark:text-indigo-300">
@@ -227,88 +230,88 @@
       </div>
 
       <!-- ===================================================== -->
-      <!-- BENTO GRID DASHBOARD (4 CARDS)                        -->
+      <!-- BENTO GRID DASHBOARD (2x2 ON IPHONE / 4-COL DESKTOP)  -->
       <!-- ===================================================== -->
-      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
         <!-- Card 1: Phải thu (Emerald) -->
-        <div class="p-5 rounded-2xl bg-white dark:bg-zinc-900/90 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm flex flex-col justify-between relative overflow-hidden">
-          <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-emerald-500/10 blur-2xl pointer-events-none"></div>
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Tổng phải thu</span>
-            <div class="w-8 h-8 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
-              <i data-lucide="arrow-down-left" class="w-4 h-4"></i>
+        <div class="p-3 sm:p-5 rounded-2xl bg-white dark:bg-zinc-900/90 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm flex flex-col justify-between min-h-[126px] sm:min-h-[152px] relative overflow-hidden">
+          <div class="absolute -right-6 -top-6 w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-emerald-500/10 blur-2xl pointer-events-none"></div>
+          <div class="flex items-center justify-between gap-1 mb-2 sm:mb-3">
+            <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 truncate">Phải thu</span>
+            <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0">
+              <i data-lucide="arrow-down-left" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
             </div>
           </div>
-          <div class="space-y-1">
-            <div id="dash-lend-vnd" class="text-xl sm:text-2xl font-bold num-mono text-zinc-900 dark:text-white tracking-tight">0 ₫</div>
-            <div id="dash-lend-jpy" class="text-base font-semibold num-mono text-emerald-600 dark:text-emerald-400">¥0</div>
+          <div class="min-w-0">
+            <div id="dash-lend-vnd" class="text-[15px] sm:text-xl font-bold num-mono text-zinc-900 dark:text-white tracking-tight truncate">0 ₫</div>
+            <div id="dash-lend-jpy" class="text-xs sm:text-sm font-semibold num-mono text-emerald-600 dark:text-emerald-400 truncate mt-0.5">¥0</div>
           </div>
-          <div class="mt-3 pt-2.5 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400">
-            <span>Ước tính quy đổi</span>
-            <span id="dash-lend-total" class="num-mono font-medium">≈ 0 ₫</span>
+          <div class="mt-2.5 sm:mt-3 pt-2 sm:pt-2.5 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between gap-1 text-[10px] sm:text-xs text-zinc-500 dark:text-zinc-400">
+            <span class="shrink-0">Quy đổi</span>
+            <span id="dash-lend-total" class="num-mono font-medium truncate">≈ 0 ₫</span>
           </div>
         </div>
 
         <!-- Card 2: Phải trả (Rose) -->
-        <div class="p-5 rounded-2xl bg-white dark:bg-zinc-900/90 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm flex flex-col justify-between relative overflow-hidden">
-          <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-rose-500/10 blur-2xl pointer-events-none"></div>
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-semibold uppercase tracking-wider text-rose-600 dark:text-rose-400">Tổng phải trả</span>
-            <div class="w-8 h-8 rounded-xl bg-rose-500/10 flex items-center justify-center text-rose-600 dark:text-rose-400">
-              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        <div class="p-3 sm:p-5 rounded-2xl bg-white dark:bg-zinc-900/90 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm flex flex-col justify-between min-h-[126px] sm:min-h-[152px] relative overflow-hidden">
+          <div class="absolute -right-6 -top-6 w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-rose-500/10 blur-2xl pointer-events-none"></div>
+          <div class="flex items-center justify-between gap-1 mb-2 sm:mb-3">
+            <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400 truncate">Phải trả</span>
+            <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-rose-500/10 flex items-center justify-center text-rose-600 dark:text-rose-400 shrink-0">
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
             </div>
           </div>
-          <div class="space-y-1">
-            <div id="dash-borrow-vnd" class="text-xl sm:text-2xl font-bold num-mono text-zinc-900 dark:text-white tracking-tight">0 ₫</div>
-            <div id="dash-borrow-jpy" class="text-base font-semibold num-mono text-rose-600 dark:text-rose-400">¥0</div>
+          <div class="min-w-0">
+            <div id="dash-borrow-vnd" class="text-[15px] sm:text-xl font-bold num-mono text-zinc-900 dark:text-white tracking-tight truncate">0 ₫</div>
+            <div id="dash-borrow-jpy" class="text-xs sm:text-sm font-semibold num-mono text-rose-600 dark:text-rose-400 truncate mt-0.5">¥0</div>
           </div>
-          <div class="mt-3 pt-2.5 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400">
-            <span>Ước tính quy đổi</span>
-            <span id="dash-borrow-total" class="num-mono font-medium">≈ 0 ₫</span>
+          <div class="mt-2.5 sm:mt-3 pt-2 sm:pt-2.5 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between gap-1 text-[10px] sm:text-xs text-zinc-500 dark:text-zinc-400">
+            <span class="shrink-0">Quy đổi</span>
+            <span id="dash-borrow-total" class="num-mono font-medium truncate">≈ 0 ₫</span>
           </div>
         </div>
 
         <!-- Card 3: Số dư ròng (Net Balance) -->
-        <div class="p-5 rounded-2xl bg-white dark:bg-zinc-900/90 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm flex flex-col justify-between relative overflow-hidden">
-          <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-sky-500/10 blur-2xl pointer-events-none"></div>
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Số dư ròng</span>
-            <div class="w-8 h-8 rounded-xl bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center text-zinc-600 dark:text-zinc-300">
-              <i data-lucide="scale" class="w-4 h-4"></i>
+        <div class="p-3 sm:p-5 rounded-2xl bg-white dark:bg-zinc-900/90 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm flex flex-col justify-between min-h-[126px] sm:min-h-[152px] relative overflow-hidden">
+          <div class="absolute -right-6 -top-6 w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-sky-500/10 blur-2xl pointer-events-none"></div>
+          <div class="flex items-center justify-between gap-1 mb-2 sm:mb-3">
+            <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 truncate">Số dư ròng</span>
+            <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center text-zinc-600 dark:text-zinc-300 shrink-0">
+              <i data-lucide="scale" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
             </div>
           </div>
-          <div class="space-y-1">
-            <div id="dash-net-vnd" class="text-xl sm:text-2xl font-bold num-mono tracking-tight">0 ₫</div>
-            <div id="dash-net-jpy" class="text-base font-semibold num-mono">¥0</div>
+          <div class="min-w-0">
+            <div id="dash-net-vnd" class="text-[15px] sm:text-xl font-bold num-mono tracking-tight truncate">0 ₫</div>
+            <div id="dash-net-jpy" class="text-xs sm:text-sm font-semibold num-mono truncate mt-0.5">¥0</div>
           </div>
-          <div class="mt-3 pt-2.5 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400">
-            <span>Ước tính ròng</span>
-            <span id="dash-net-total" class="num-mono font-medium">≈ 0 ₫</span>
+          <div class="mt-2.5 sm:mt-3 pt-2 sm:pt-2.5 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between gap-1 text-[10px] sm:text-xs text-zinc-500 dark:text-zinc-400">
+            <span class="shrink-0">Quy đổi</span>
+            <span id="dash-net-total" class="num-mono font-medium truncate">≈ 0 ₫</span>
           </div>
         </div>
 
-        <!-- Card 4: Cảnh báo đến hạn -->
-        <button type="button" onclick="quickFilterAlerts()" class="text-left p-5 rounded-2xl bg-white dark:bg-zinc-900/90 border border-zinc-200/80 dark:border-zinc-800/80 hover:border-amber-500/50 dark:hover:border-amber-500/50 shadow-sm flex flex-col justify-between relative overflow-hidden transition-all group">
-          <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-amber-500/10 blur-2xl pointer-events-none"></div>
-          <div class="flex items-center justify-between mb-3 w-full">
-            <span class="text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">Cảnh báo hạn trả</span>
-            <div class="w-8 h-8 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-600 dark:text-amber-400 group-hover:scale-105 transition-transform">
-              <i data-lucide="bell-ring" class="w-4 h-4"></i>
+        <!-- Card 4: Cảnh báo hạn trả -->
+        <button type="button" onclick="quickFilterAlerts()" class="text-left p-3 sm:p-5 rounded-2xl bg-white dark:bg-zinc-900/90 border border-zinc-200/80 dark:border-zinc-800/80 hover:border-amber-500/50 dark:hover:border-amber-500/50 shadow-sm flex flex-col justify-between min-h-[126px] sm:min-h-[152px] relative overflow-hidden transition-all group">
+          <div class="absolute -right-6 -top-6 w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-amber-500/10 blur-2xl pointer-events-none"></div>
+          <div class="flex items-center justify-between gap-1 mb-1.5 sm:mb-2 w-full">
+            <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 truncate">Cảnh báo</span>
+            <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-600 dark:text-amber-400 group-hover:scale-105 transition-transform shrink-0">
+              <i data-lucide="bell-ring" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
             </div>
           </div>
-          <div class="grid grid-cols-2 gap-2 w-full">
-            <div class="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/15">
-              <div id="dash-overdue-count" class="text-xl font-bold num-mono text-rose-600 dark:text-rose-400">0</div>
-              <div class="text-[11px] font-medium text-rose-600/80 dark:text-rose-400/80">Quá hạn</div>
+          <div class="grid grid-cols-2 gap-1.5 sm:gap-2 my-1 w-full">
+            <div class="px-2 py-1.5 sm:p-2 rounded-xl bg-rose-500/10 border border-rose-500/15">
+              <div id="dash-overdue-count" class="text-base sm:text-xl font-bold num-mono text-rose-600 dark:text-rose-400 leading-tight">0</div>
+              <div class="text-[10px] sm:text-xs font-medium text-rose-600/80 dark:text-rose-400/80 truncate">Quá hạn</div>
             </div>
-            <div class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/15">
-              <div id="dash-soon-count" class="text-xl font-bold num-mono text-amber-600 dark:text-amber-400">0</div>
-              <div class="text-[11px] font-medium text-amber-600/80 dark:text-amber-400/80">Sắp tới (3 ngày)</div>
+            <div class="px-2 py-1.5 sm:p-2 rounded-xl bg-amber-500/10 border border-amber-500/15">
+              <div id="dash-soon-count" class="text-base sm:text-xl font-bold num-mono text-amber-600 dark:text-amber-400 leading-tight">0</div>
+              <div class="text-[10px] sm:text-xs font-medium text-amber-600/80 dark:text-amber-400/80 truncate">Sắp tới<span class="hidden sm:inline"> (3 ngày)</span></div>
             </div>
           </div>
-          <div class="mt-3 pt-2.5 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400 w-full">
-            <span>Nhấn để lọc khoản quá hạn</span>
-            <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+          <div class="mt-2 sm:mt-2.5 pt-2 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between text-[10px] sm:text-xs text-zinc-500 dark:text-zinc-400 w-full">
+            <span class="truncate">Lọc quá hạn</span>
+            <i data-lucide="chevron-right" class="w-3.5 h-3.5 shrink-0"></i>
           </div>
         </button>
       </section>
@@ -316,17 +319,17 @@
       <!-- ===================================================== -->
       <!-- TABS + SEARCH / FILTER / SORT CONTROLS                -->
       <!-- ===================================================== -->
-      <section class="space-y-4">
+      <section class="space-y-3 sm:space-y-4">
         <!-- Tabs -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
           <div class="inline-flex p-1 rounded-2xl bg-zinc-200/70 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 w-full sm:w-auto">
-            <button id="tab-lend" type="button" onclick="switchTab('lend')" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all">
-              <span>Cho vay (Phải thu)</span>
-              <span id="badge-lend-count" class="px-2 py-0.5 rounded-full text-xs num-mono">0</span>
+            <button id="tab-lend" type="button" onclick="switchTab('lend')" class="flex-1 sm:flex-none flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+              <span>Cho vay</span>
+              <span id="badge-lend-count" class="px-1.5 sm:px-2 py-0.5 rounded-full text-[11px] sm:text-xs num-mono">0</span>
             </button>
-            <button id="tab-borrow" type="button" onclick="switchTab('borrow')" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all">
-              <span>Đi vay (Phải trả)</span>
-              <span id="badge-borrow-count" class="px-2 py-0.5 rounded-full text-xs num-mono">0</span>
+            <button id="tab-borrow" type="button" onclick="switchTab('borrow')" class="flex-1 sm:flex-none flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+              <span>Đi vay</span>
+              <span id="badge-borrow-count" class="px-1.5 sm:px-2 py-0.5 rounded-full text-[11px] sm:text-xs num-mono">0</span>
             </button>
           </div>
 
@@ -338,19 +341,19 @@
           </div>
         </div>
 
-        <!-- Search, Status Filter, Sort -->
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+        <!-- Search, Status Filter, Sort (Compact 2-row on Mobile) -->
+        <div class="grid grid-cols-2 sm:grid-cols-12 gap-2 sm:gap-3">
           <!-- Search -->
-          <div class="sm:col-span-5 relative">
+          <div class="col-span-2 sm:col-span-5 relative">
             <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-            <input id="search-input" type="text" oninput="renderDebts()" placeholder="Tìm theo tên hoặc ghi chú..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 text-sm text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500 transition-all" />
+            <input id="search-input" type="text" oninput="renderDebts()" placeholder="Tìm theo tên hoặc ghi chú..." class="w-full pl-10 pr-4 py-2 sm:py-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 text-xs sm:text-sm text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500 transition-all" />
           </div>
 
           <!-- Status Filter -->
-          <div class="sm:col-span-4">
-            <select id="status-filter" onchange="renderDebts()" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 text-sm text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500 transition-all">
+          <div class="col-span-1 sm:col-span-4">
+            <select id="status-filter" onchange="renderDebts()" class="w-full px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 text-xs sm:text-sm text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500 transition-all">
               <option value="ALL">Trạng thái: Tất cả</option>
-              <option value="ACTIVE">Đang nợ (Chưa trả)</option>
+              <option value="ACTIVE">Đang nợ</option>
               <option value="PARTIAL">Trả một phần</option>
               <option value="OVERDUE">Quá hạn</option>
               <option value="PAID">Đã tất toán</option>
@@ -358,11 +361,11 @@
           </div>
 
           <!-- Sort -->
-          <div class="sm:col-span-3">
-            <select id="sort-select" onchange="renderDebts()" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 text-sm text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500 transition-all">
-              <option value="DUE_ASC">Sắp xếp: Gần hạn trả nhất</option>
-              <option value="AMOUNT_DESC">Sắp xếp: Còn lại lớn nhất</option>
-              <option value="NEWEST">Sắp xếp: Mới nhất</option>
+          <div class="col-span-1 sm:col-span-3">
+            <select id="sort-select" onchange="renderDebts()" class="w-full px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 text-xs sm:text-sm text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500 transition-all">
+              <option value="DUE_ASC">Gần hạn nhất</option>
+              <option value="AMOUNT_DESC">Còn lại lớn nhất</option>
+              <option value="NEWEST">Mới nhất</option>
             </select>
           </div>
         </div>
@@ -386,7 +389,7 @@
     </main>
 
     <!-- Mobile Floating Action Button (FAB) -->
-    <button type="button" onclick="openDebtModal()" aria-label="Thêm khoản nợ mới" class="sm:hidden fixed right-5 bottom-6 z-30 flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 font-semibold text-sm shadow-xl shadow-black/25 active:scale-95 transition-transform">
+    <button type="button" onclick="openDebtModal()" aria-label="Thêm khoản nợ mới" style="bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));" class="sm:hidden fixed right-4 z-30 flex items-center gap-2 px-4 py-3 rounded-2xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 font-semibold text-sm shadow-xl shadow-black/25 active:scale-95 transition-transform">
       <i data-lucide="plus" class="w-5 h-5"></i>
       <span>Thêm khoản</span>
     </button>
@@ -395,9 +398,9 @@
   <!-- ========================================================= -->
   <!-- 3. MODAL: THÊM / SỬA KHOẢN NỢ                             -->
   <!-- ========================================================= -->
-  <div id="debt-modal" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <div id="debt-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="modal-backdrop fixed inset-0 bg-black/60 backdrop-blur-sm" onclick="closeModal('debt-modal')"></div>
-    <div class="modal-panel relative w-full sm:max-w-lg max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-2xl p-5 sm:p-6">
+    <div style="padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));" class="modal-panel relative w-full sm:max-w-lg max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-2xl p-5 sm:p-6">
       <div class="flex items-center justify-between mb-5">
         <h2 id="debt-modal-title" class="text-lg font-bold text-zinc-900 dark:text-white">Thêm khoản nợ mới</h2>
         <button type="button" onclick="closeModal('debt-modal')" class="p-2 rounded-xl text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800">
@@ -495,9 +498,9 @@
   <!-- ========================================================= -->
   <!-- 4. MODAL: THANH TOÁN TỪNG PHẦN (PARTIAL PAYMENT)          -->
   <!-- ========================================================= -->
-  <div id="payment-modal" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <div id="payment-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="modal-backdrop fixed inset-0 bg-black/60 backdrop-blur-sm" onclick="closeModal('payment-modal')"></div>
-    <div class="modal-panel relative w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-2xl p-5 sm:p-6">
+    <div style="padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));" class="modal-panel relative w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-2xl p-5 sm:p-6">
       <div class="flex items-center justify-between mb-4">
         <div>
           <h2 class="text-lg font-bold text-zinc-900 dark:text-white">Ghi nhận thanh toán</h2>
@@ -552,9 +555,9 @@
   <!-- ========================================================= -->
   <!-- 5. MODAL: CHI TIẾT & LỊCH SỬ THANH TOÁN                   -->
   <!-- ========================================================= -->
-  <div id="detail-modal" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="modal-backdrop fixed inset-0 bg-black/60 backdrop-blur-sm" onclick="closeModal('detail-modal')"></div>
-    <div class="modal-panel relative w-full sm:max-w-lg max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-2xl p-5 sm:p-6">
+    <div style="padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));" class="modal-panel relative w-full sm:max-w-lg max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-2xl p-5 sm:p-6">
       <div class="flex items-center justify-between mb-4">
         <h2 class="text-lg font-bold text-zinc-900 dark:text-white">Chi tiết khoản nợ</h2>
         <button type="button" onclick="closeModal('detail-modal')" class="p-2 rounded-xl text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800">
@@ -568,9 +571,9 @@
   <!-- ========================================================= -->
   <!-- 6. MODAL: CÀI ĐẶT, BẢO MẬT & SAO LƯU                      -->
   <!-- ========================================================= -->
-  <div id="settings-modal" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <div id="settings-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="modal-backdrop fixed inset-0 bg-black/60 backdrop-blur-sm" onclick="closeModal('settings-modal')"></div>
-    <div class="modal-panel relative w-full sm:max-w-lg max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-2xl p-5 sm:p-6 space-y-6">
+    <div style="padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));" class="modal-panel relative w-full sm:max-w-lg max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-2xl p-5 sm:p-6 space-y-6">
       <div class="flex items-center justify-between">
         <h2 class="text-lg font-bold text-zinc-900 dark:text-white">Cài đặt & Bảo mật</h2>
         <button type="button" onclick="closeModal('settings-modal')" class="p-2 rounded-xl text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800">
@@ -650,7 +653,7 @@
   <!-- ========================================================= -->
   <!-- 7. CUSTOM CONFIRM DIALOG (NO NATIVE confirm/alert)        -->
   <!-- ========================================================= -->
-  <div id="confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+  <div id="confirm-modal" class="safe-modal-overlay hidden fixed inset-0 z-[55] flex items-center justify-center p-4">
     <div class="modal-backdrop fixed inset-0 bg-black/60 backdrop-blur-sm" onclick="closeConfirm()"></div>
     <div class="modal-panel relative w-full max-w-sm rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-2xl p-5">
       <h3 id="confirm-title" class="text-base font-bold text-zinc-900 dark:text-white">Xác nhận</h3>
@@ -663,7 +666,7 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast-container" class="fixed top-5 left-1/2 -translate-x-1/2 z-[60] flex flex-col gap-2 pointer-events-none w-[90%] max-w-sm"></div>
+  <div id="toast-container" style="top: calc(1rem + env(safe-area-inset-top, 0px));" class="fixed left-1/2 -translate-x-1/2 z-[60] flex flex-col gap-2 pointer-events-none w-[90%] max-w-sm"></div>
 
   <!-- ========================================================= -->
   <!-- JAVASCRIPT LOGIC                                          -->
@@ -812,6 +815,33 @@
         document.documentElement.classList.remove('dark');
       } else {
         document.documentElement.classList.add('dark');
+      }
+      syncThemeColorMeta();
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(KEYS.THEME, isDark ? 'dark' : 'light');
+      syncThemeColorMeta();
+    }
+
+    function syncThemeColorMeta() {
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        meta.setAttribute('content', document.documentElement.classList.contains('dark') ? '#09090b' : '#fafafa');
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(KEYS.THEME, isDark ? 'dark' : 'light');
+      updateThemeColorMeta(isDark);
+    }
+
+    function updateThemeColorMeta(isDark) {
+      const meta = document.getElementById('meta-theme-color');
+      if (meta) {
+        meta.setAttribute('content', isDark ? '#09090b' : '#fafafa');
       }
     }
 
@@ -1376,8 +1406,8 @@
       netVndEl.textContent = (netVND > 0 ? '+' : '') + formatCurrency(netVND, 'VND');
       netJpyEl.textContent = (netJPY > 0 ? '+' : '') + formatCurrency(netJPY, 'JPY');
 
-      netVndEl.className = `text-xl sm:text-2xl font-bold num-mono tracking-tight ${netVND > 0 ? 'text-emerald-600 dark:text-emerald-400' : netVND < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-zinc-900 dark:text-white'}`;
-      netJpyEl.className = `text-base font-semibold num-mono ${netJPY > 0 ? 'text-emerald-600 dark:text-emerald-400' : netJPY < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-zinc-500 dark:text-zinc-400'}`;
+      netVndEl.className = `text-[15px] sm:text-xl font-bold num-mono tracking-tight truncate ${netVND > 0 ? 'text-emerald-600 dark:text-emerald-400' : netVND < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-zinc-900 dark:text-white'}`;
+      netJpyEl.className = `text-xs sm:text-sm font-semibold num-mono truncate mt-0.5 ${netJPY > 0 ? 'text-emerald-600 dark:text-emerald-400' : netJPY < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-zinc-500 dark:text-zinc-400'}`;
       document.getElementById('dash-net-total').textContent = `≈ ${netTotalVND > 0 ? '+' : ''}${formatCurrency(netTotalVND, 'VND')}`;
 
       // Card 4: Alerts
